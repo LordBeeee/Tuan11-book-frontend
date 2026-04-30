@@ -5,6 +5,7 @@ import { deleteBook, getAllBooks, searchBooks } from "../api/bookApi";
 function BookList() {
   const [books, setBooks] = useState([]);
   const [keyword, setKeyword] = useState("");
+  const role = localStorage.getItem("role");
 
   const loadBooks = async () => {
     try {
@@ -42,7 +43,22 @@ function BookList() {
           <h1 className="mb-6 text-center text-5xl font-bold text-slate-800">
             Quản lý sách
           </h1>
+          <div className="mb-4 flex justify-center gap-3 text-sm">
+            <span className="rounded-full bg-slate-100 px-4 py-2 text-slate-700">
+              Đang đăng nhập: <b>{localStorage.getItem("username")}</b> - Role:{" "}
+              <b>{role}</b>
+            </span>
 
+            <button
+              onClick={() => {
+                localStorage.clear();
+                window.location.href = "/login";
+              }}
+              className="rounded-full bg-red-500 px-4 py-2 text-white hover:bg-red-600"
+            >
+              Đăng xuất
+            </button>
+          </div>
           <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-center">
             <input
               type="text"
@@ -63,11 +79,18 @@ function BookList() {
             >
               Tải lại
             </button>
-            <Link to="/add">
+            {/* <Link to="/add">
               <button className="rounded-xl bg-emerald-600 px-5 py-3 font-medium text-white hover:bg-emerald-700">
                 Thêm sách
               </button>
-            </Link>
+            </Link> */}
+            {role == "bookkeeper" && (
+              <Link to="/add">
+                <button className="rounded-xl bg-emerald-600 px-5 py-3 font-medium text-white hover:bg-emerald-700">
+                  Thêm sách
+                </button>
+              </Link>
+            )}
           </div>
         </div>
 
@@ -120,7 +143,7 @@ function BookList() {
                             Xem
                           </button>
                         </Link>
-                        <Link to={`/edit/${book.id}`}>
+                        {/* <Link to={`/edit/${book.id}`}>
                           <button className="w-full rounded-lg bg-amber-500 px-3 py-2 text-white hover:bg-amber-600">
                             Sửa
                           </button>
@@ -130,7 +153,23 @@ function BookList() {
                           className="w-full rounded-lg bg-rose-500 px-3 py-2 text-white hover:bg-rose-600"
                         >
                           Xóa
-                        </button>
+                        </button> */}
+                        {role === "bookkeeper" && (
+                          <>
+                            <Link to={`/edit/${book.id}`}>
+                              <button className="w-full rounded-lg bg-amber-500 px-3 py-2 text-white hover:bg-amber-600">
+                                Sửa
+                              </button>
+                            </Link>
+
+                            <button
+                              onClick={() => handleDelete(book.id)}
+                              className="w-full rounded-lg bg-rose-500 px-3 py-2 text-white hover:bg-rose-600"
+                            >
+                              Xóa
+                            </button>
+                          </>
+                        )}
                       </div>
                     </td>
                   </tr>
